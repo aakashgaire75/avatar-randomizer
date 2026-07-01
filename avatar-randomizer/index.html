@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avatar Forge — Random Avatar Generator</title>
+<meta name="description" content="Generate, customize, and collect unique layered avatars with rarity, seeds, locks, and history." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" data-accent="violet">
+
+<div class="app">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <div class="brand-text">
+        <h1>Avatar Forge</h1>
+        <p class="brand-sub">Roll a face. Lock what you love. Chase the mythic.</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="soundToggle" class="icon-btn" title="Toggle sound" aria-pressed="true">
+        <span class="icon">🔊</span>
+      </button>
+      <button id="themeToggle" class="icon-btn" title="Toggle light / dark mode" aria-pressed="false">
+        <span class="icon">🌙</span>
+      </button>
+      <button id="settingsToggle" class="icon-btn" title="Accent theme" aria-haspopup="true">
+        <span class="icon">🎨</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- accent theme popover -->
+  <div id="accentPanel" class="accent-panel hidden" role="menu" aria-label="Accent color themes">
+    <button class="accent-swatch" data-accent="violet" style="--sw:#7c5cff" role="menuitem">Violet</button>
+    <button class="accent-swatch" data-accent="teal" style="--sw:#23d5ab" role="menuitem">Teal</button>
+    <button class="accent-swatch" data-accent="rose" style="--sw:#ff5c8a" role="menuitem">Rose</button>
+    <button class="accent-swatch" data-accent="amber" style="--sw:#ffbb33" role="menuitem">Amber</button>
+    <button class="accent-swatch" data-accent="ice" style="--sw:#4da3ff" role="menuitem">Ice</button>
+  </div>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="layout">
+
+    <!-- ---------- STAGE (avatar + identity) ---------- -->
+    <section class="stage" aria-label="Generated avatar">
+
+      <div class="stage-card">
+        <div class="rarity-badge" id="rarityBadge" data-tier="common">
+          <span id="rarityLabel">Common</span>
+        </div>
+
+        <div class="avatar-frame" id="avatarFrame">
+          <svg id="avatarSvg" viewBox="0 0 300 300" role="img" aria-labelledby="avatarAltTitle">
+            <title id="avatarAltTitle">Generated avatar</title>
+          </svg>
+          <div class="dice-overlay hidden" id="diceOverlay">
+            <div class="dice" aria-hidden="true">🎲</div>
+            <p id="diceStatus">Rolling...</p>
+          </div>
+        </div>
+
+        <div class="identity">
+          <h2 id="avatarName">—</h2>
+          <p class="seed-line">Seed <code id="seedDisplay">—</code> · Gen #<span id="genCount">0</span></p>
+        </div>
+
+        <div class="stat-grid" id="personalityGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <div class="stage-toolbar">
+        <button id="prevBtn" class="btn ghost" title="Previous avatar">← Prev</button>
+        <button id="randomizeBtn" class="btn primary big">🎲 Randomize</button>
+        <button id="nextBtn" class="btn ghost" title="Next avatar">Next →</button>
+      </div>
+
+      <div class="stage-toolbar secondary">
+        <button id="favoriteBtn" class="btn subtle">🤍 Save Favorite</button>
+        <button id="downloadPng" class="btn subtle">⬇ PNG</button>
+        <button id="downloadSvg" class="btn subtle">⬇ SVG</button>
+        <button id="shareBtn" class="btn subtle">🔗 Share Link</button>
+      </div>
+
+      <div class="seed-box">
+        <label for="seedInput">Recreate a seed</label>
+        <div class="seed-row">
+          <input id="seedInput" type="text" placeholder="e.g. 924851" inputmode="numeric" />
+          <button id="applySeedBtn" class="btn subtle small">Load</button>
+        </div>
+      </div>
+
+      <div class="stats-panel" aria-label="Statistics">
+        <div><span class="stat-num" id="totalCombos">—</span><span class="stat-label">Possible combinations</span></div>
+        <div><span class="stat-num" id="favCount">0</span><span class="stat-label">Favorites saved</span></div>
+        <div><span class="stat-num" id="historyCount">0</span><span class="stat-label">History length</span></div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTROLS ---------- -->
+    <section class="controls" aria-label="Customization controls">
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="presets" role="tab" aria-selected="true">Presets</button>
+        <button class="tab" data-tab="layers" role="tab" aria-selected="false">Layers</button>
+        <button class="tab" data-tab="gallery" role="tab" aria-selected="false">Gallery</button>
+        <button class="tab" data-tab="achievements" role="tab" aria-selected="false">Achievements</button>
+      </div>
+
+      <!-- PRESETS TAB -->
+      <div class="tab-panel active" id="panel-presets">
+        <p class="panel-hint">Presets bias the odds toward a vibe — everything is still randomized, just weighted.</p>
+        <div class="preset-grid" id="presetGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- LAYERS TAB -->
+      <div class="tab-panel" id="panel-layers">
+        <p class="panel-hint">Lock a layer to keep it fixed, then hit Randomize to re-roll everything else.</p>
+        <div class="layer-list" id="layerList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- GALLERY TAB -->
+      <div class="tab-panel" id="panel-gallery">
+        <p class="panel-hint">Saved favorites live in your browser's local storage — nothing leaves your machine.</p>
+        <div class="gallery-grid" id="galleryGrid">
+          <p class="empty-state">No favorites yet. Hit "Save Favorite" on an avatar you like.</p>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS TAB -->
+      <div class="tab-panel" id="panel-achievements">
+        <div class="achievement-list" id="achievementList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with HTML, CSS &amp; vanilla JS — layered SVG avatars, no image assets, no backend.</p>
+  </footer>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
