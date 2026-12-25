@@ -102,8 +102,4 @@ Avatar Forge uses JavaScript-based randomization algorithms to generate avatars 
 Undergraduate IT Engineering Student  
 Interested in Artificial Intelligence, Large Language Models, Computer Vision, and Machine Learning.
 
----
 
-⭐ **If you like this project, don't forget to give it a star!**
-
-*Roll a face. Lock what you love. Chase the mythic.*
